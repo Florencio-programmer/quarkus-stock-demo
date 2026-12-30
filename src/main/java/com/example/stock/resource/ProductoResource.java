@@ -28,14 +28,17 @@ public class ProductoResource {
     @GET
     @Path("/{sku}/stock")
     public StockProductoResponse consultarStockPorSku(@PathParam("sku") String sku) {
-        // Completar el método para consultar el stock de un producto por su SKU
-        return null;
+        // si el SKU no existe, responde 404
+        Producto producto = productoRepository.buscarPorSku(sku)
+                .orElseThrow(() -> new NotFoundException("No existe un producto con SKU " + sku));
+        return new StockProductoResponse(
+                producto.getSku(), producto.getNombre(), producto.getStock(), producto.getPrecio());
     }
 
     @GET
     @Path("/stock-bajo/{umbral}")
     public List<StockProductoResponse> listarStockBajo(@PathParam("umbral") Integer umbral) {
         // Completar el método para listar productos con stock bajo un umbral
+        return null;
     }
-       return null;
 }
