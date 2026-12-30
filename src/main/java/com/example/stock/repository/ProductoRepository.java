@@ -19,4 +19,13 @@ public class ProductoRepository implements PanacheRepository<Producto> {
         // completar el código para listar productos con stock menor o igual a un umbral utilizando PanacheRepository
         return null;
     }
+
+    public List<Producto> listarDisponibles() {
+        return list("stock > ?1", 0);
+    }
+    public List<Producto> listarAgotados() {
+        return list("stock", 0);
+    }
+
+
 }

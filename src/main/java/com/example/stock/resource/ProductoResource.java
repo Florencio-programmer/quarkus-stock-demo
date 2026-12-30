@@ -3,6 +3,7 @@ package com.example.stock.resource;
 import com.example.stock.dto.StockProductoResponse;
 import com.example.stock.entity.Producto;
 import com.example.stock.repository.ProductoRepository;
+import com.example.stock.service.ProductoService;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.NotFoundException;
@@ -20,6 +21,9 @@ public class ProductoResource {
     @Inject
     ProductoRepository productoRepository;
 
+    @Inject
+    ProductoService productoService;
+
     @GET
     public List<Producto> listarProductos() {
         return productoRepository.listAll();
@@ -36,6 +40,19 @@ public class ProductoResource {
     @Path("/stock-bajo/{umbral}")
     public List<StockProductoResponse> listarStockBajo(@PathParam("umbral") Integer umbral) {
         // Completar el método para listar productos con stock bajo un umbral
+        return null;
     }
-       return null;
+
+    @GET
+    @Path("/disponibles")
+    public List<StockProductoResponse> listarDisponibles() {
+        return productoService.listarDisponibles();
+    }
+    @GET
+    @Path("/agotados")
+    public List<StockProductoResponse> listarAgotados() {
+        return productoService.listarAgotados();
+    }
+
+
 }
