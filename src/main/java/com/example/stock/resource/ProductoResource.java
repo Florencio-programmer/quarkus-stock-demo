@@ -5,7 +5,6 @@ import com.example.stock.entity.Producto;
 import com.example.stock.repository.ProductoRepository;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
-import jakarta.ws.rs.NotFoundException;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
@@ -35,7 +34,10 @@ public class ProductoResource {
     @GET
     @Path("/stock-bajo/{umbral}")
     public List<StockProductoResponse> listarStockBajo(@PathParam("umbral") Integer umbral) {
-        // Completar el método para listar productos con stock bajo un umbral
+        return productoRepository.listarConStockMenorIgualA(umbral)
+                .stream()
+                .map(p -> new StockProductoResponse(
+                        p.getSku(), p.getNombre(), p.getStock(), p.getPrecio()))
+                .toList();
     }
-       return null;
 }

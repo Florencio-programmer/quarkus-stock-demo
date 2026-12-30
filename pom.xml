@@ -57,9 +57,15 @@
             <scope>test</scope>
         </dependency>
         <!-- Hibernate ORM specific dependencies  completar-->
-
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-hibernate-orm-panache</artifactId>
+        </dependency>
         <!-- JDBC driver dependencies completar-->
-
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-jdbc-mysql</artifactId>
+        </dependency>
 
     </dependencies>
 
