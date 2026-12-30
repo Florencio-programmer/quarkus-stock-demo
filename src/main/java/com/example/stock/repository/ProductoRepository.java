@@ -12,8 +12,8 @@ import java.util.Optional;
 public class ProductoRepository implements PanacheRepository<Producto> {
 
     public Optional<Producto> buscarPorSku(String sku) {
-        // completar el código para buscar un producto por su SKU utilizando PanacheRepository
-        return null;
+        // "sku" solo, Panache lo arma como: from Producto where sku = ?1
+        return find("sku", sku).firstResultOptional();
     }
 
     public List<Producto> listarConStockMenorIgualA(Integer umbral) {
