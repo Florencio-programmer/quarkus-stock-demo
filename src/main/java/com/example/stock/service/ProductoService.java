@@ -17,8 +17,6 @@ public class ProductoService {
     @Inject
     ProductoRepository productoRepository;
 
-
-
     public List<StockProductoResponse> listarDisponibles() {
         List<Producto> productos = productoRepository.listarDisponibles();
         if (productos.isEmpty()) {
@@ -34,7 +32,7 @@ public class ProductoService {
     }
     private List<StockProductoResponse> aRespuestas(List<Producto> productos) {
         return productos.stream()
-                .map(p -> new StockProductoResponse(p.sku, p.nombre, p.stock, p.precio))
+                .map(p -> new StockProductoResponse(p.getSku(), p.getNombre(), p.getStock(), p.getPrecio()))
                 .toList();
     }
 }

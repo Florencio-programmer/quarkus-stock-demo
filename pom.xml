@@ -57,6 +57,7 @@
             <scope>test</scope>
         </dependency>
         <!-- Hibernate ORM specific dependencies  completar-->
+
         <!-- JDBC driver dependencies completar-->
         <dependency>
             <groupId>io.quarkus</groupId>

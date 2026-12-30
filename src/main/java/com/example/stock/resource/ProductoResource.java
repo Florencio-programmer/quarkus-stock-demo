@@ -24,6 +24,7 @@ public class ProductoResource {
     @Inject
     ProductoService productoService;
 
+
     @GET
     public List<Producto> listarProductos() {
         return productoRepository.listAll();
@@ -39,9 +40,13 @@ public class ProductoResource {
     @GET
     @Path("/stock-bajo/{umbral}")
     public List<StockProductoResponse> listarStockBajo(@PathParam("umbral") Integer umbral) {
-        // Completar el método para listar productos con stock bajo un umbral
-        return null;
+        return productoRepository.listarConStockMenorIgualA(umbral)
+                .stream()
+                .map(p -> new StockProductoResponse(
+                        p.getSku(), p.getNombre(), p.getStock(), p.getPrecio()))
+                .toList();
     }
+
 
     @GET
     @Path("/disponibles")
